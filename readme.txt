@@ -4,7 +4,7 @@ Tags: newsletter, signup form, email marketing, gravity forms, contact form 7
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,9 @@ It is stored encrypted and never shown again in full. Code running on your site 
 
 == Changelog ==
 
+= 1.1.2 =
+* Stricter handling of the anti-spam fields sent with Gravity Forms and Contact Form 7 submissions.
+
 = 1.1.1 =
 * The admin menu and toolbar now show the theblue.email icon, a blue square with rounded corners, in its own blue.
 
@@ -119,6 +122,9 @@ It is stored encrypted and never shown again in full. Code running on your site 
 * First release: block, shortcode, one-click allowed domain, Gravity Forms feed add-on, Contact Form 7 integration, Site Health test.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+Stricter handling of the anti-spam fields sent with Gravity Forms and Contact Form 7 submissions.
 
 = 1.1.1 =
 The admin menu and toolbar show the theblue.email icon.

@@ -11,7 +11,6 @@ composer.lock
 /tests/
 /docs/
 /CLAUDE.md
-/README.md
 /composer.json
 /phpcs.xml.dist
 /phpstan.neon.dist

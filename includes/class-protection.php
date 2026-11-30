@@ -106,10 +106,8 @@ final class Protection {
 	public static function posted( string $target ): array {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- public form submission handled by Gravity Forms or Contact Form 7; the proof of work is verified by theblue.email.
 		$hp  = isset( $_POST['tbef_hp'] ) && is_string( $_POST['tbef_hp'] ) ? sanitize_text_field( wp_unslash( $_POST['tbef_hp'] ) ) : '';
-		$pow = isset( $_POST['tbef_pow'] ) && is_array( $_POST['tbef_pow'] ) ? wp_unslash( $_POST['tbef_pow'] ) : array();
+		$mine = isset( $_POST['tbef_pow'][ $target ] ) && is_array( $_POST['tbef_pow'][ $target ] ) ? map_deep( wp_unslash( $_POST['tbef_pow'][ $target ] ), 'sanitize_text_field' ) : array();
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-		$mine = is_array( $pow[ $target ] ?? null ) ? $pow[ $target ] : array();
 
 		return array(
 			'hp'        => $hp,

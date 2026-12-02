@@ -2,11 +2,14 @@ name: WordPress.org readme and assets
 
 # A change to readme.txt or .wordpress-org/ on main reaches the directory
 # without a new release (e.g. "Tested up to" after a WordPress release).
+# Until WordPress.org approves the plugin there are no SVN secrets and no SVN
+# repository to update: the job then skips with a notice instead of failing.
 
 on:
   push:
     branches: [main]
-    paths: ['readme.txt', '.wordpress-org/**']
+    paths: ['readme.txt', '.wordpress-org/**', '.github/workflows/wporg-assets.yml']
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,9 +17,16 @@ permissions:
 jobs:
   assets:
     runs-on: ubuntu-latest
+    env:
+      HAS_SVN: ${{ secrets.SVN_USERNAME != '' && secrets.SVN_PASSWORD != '' }}
     steps:
+      - name: No WordPress.org credentials yet
+        if: env.HAS_SVN != 'true'
+        run: echo "::notice::SVN_USERNAME and SVN_PASSWORD are not set (the plugin is not approved on WordPress.org yet), so nothing was sent."
       - uses: actions/checkout@v4
+        if: env.HAS_SVN == 'true'
       - uses: 10up/action-wordpress-plugin-asset-update@stable
+        if: env.HAS_SVN == 'true'
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

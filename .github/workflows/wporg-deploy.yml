@@ -4,7 +4,8 @@ name: Deploy to WordPress.org
 # secrets SVN_USERNAME and SVN_PASSWORD of the WordPress.org account that owns
 # the plugin, which exist only once the directory has approved it. Files in
 # .distignore are left out; .wordpress-org/ becomes the SVN assets folder
-# (banners, icons, screenshots).
+# (banners, icons, screenshots). Without the secrets (before approval) the
+# versions are still checked and the SVN step is skipped with a notice.
 
 on:
   release:
@@ -17,6 +18,8 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      HAS_SVN: ${{ secrets.SVN_USERNAME != '' && secrets.SVN_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -26,7 +29,11 @@ jobs:
       - name: Versions agree with the release
         if: github.event_name == 'release'
         run: php bin/check-versions.php "${{ github.event.release.tag_name }}"
+      - name: No WordPress.org credentials yet
+        if: env.HAS_SVN != 'true'
+        run: echo "::notice::SVN_USERNAME and SVN_PASSWORD are not set (the plugin is not approved on WordPress.org yet), so nothing was deployed."
       - uses: 10up/action-wordpress-plugin-deploy@stable
+        if: env.HAS_SVN == 'true'
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

@@ -25,3 +25,6 @@ phpunit.xml.dist
 /.claude
 .DS_Store
 Thumbs.db
+/languages/*.po
+/languages/*.mo
+/languages/*.json

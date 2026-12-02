@@ -26,7 +26,7 @@ final class Block {
 
 		if ( $type instanceof \WP_Block_Type && function_exists( 'wp_set_script_translations' ) ) {
 			foreach ( (array) $type->editor_script_handles as $handle ) {
-				wp_set_script_translations( $handle, 'theblue-email-forms', TBEF_DIR . 'languages' );
+				wp_set_script_translations( $handle, 'theblue-email-forms' );
 			}
 		}
 	}

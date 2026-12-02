@@ -93,12 +93,18 @@ final class Contact_Form_7 {
 		$name = static fn( $v, string $fallback ): string => is_string( $v ) && 1 === preg_match( '/^[A-Za-z][A-Za-z0-9_:.-]{0,63}$/', trim( $v ) ) ? trim( $v ) : $fallback;
 		$form = is_string( $raw['form'] ?? null ) && 1 === preg_match( '/^[a-f0-9]{12}$/', $raw['form'] ) ? $raw['form'] : '';
 
+		// A consent field that was asked for but is not a valid field name must
+		// not quietly become "no consent check": sending is switched off instead.
+		$consent_raw   = is_string( $raw['consent_field'] ?? null ) ? trim( $raw['consent_field'] ) : '';
+		$consent_field = $name( $consent_raw, '' );
+		$consent_ok    = '' === $consent_raw || '' !== $consent_field;
+
 		return array(
-			'enabled'       => ! empty( $raw['enabled'] ) && '' !== $form,
+			'enabled'       => ! empty( $raw['enabled'] ) && '' !== $form && $consent_ok,
 			'form'          => $form,
 			'email_field'   => $name( $raw['email_field'] ?? null, $d['email_field'] ),
 			'name_field'    => $name( $raw['name_field'] ?? null, '' ),
-			'consent_field' => $name( $raw['consent_field'] ?? null, '' ),
+			'consent_field' => $consent_field,
 		);
 	}
 
@@ -208,6 +214,10 @@ final class Contact_Form_7 {
 
 		if ( $settings['enabled'] && array() !== $names && ! in_array( $settings['email_field'], $names, true ) ) {
 			echo '<p class="notice notice-warning inline">' . esc_html__( 'This form has no field with that email field name.', 'theblue-email-forms' ) . '</p>';
+		}
+
+		if ( $settings['enabled'] && '' !== $settings['consent_field'] && array() !== $names && ! in_array( $settings['consent_field'], $names, true ) ) {
+			echo '<p class="notice notice-warning inline">' . esc_html__( 'This form has no field with that consent field name, so nobody will be sent.', 'theblue-email-forms' ) . '</p>';
 		}
 	}
 

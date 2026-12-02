@@ -98,7 +98,6 @@ final class Plugin {
 	public static function boot(): void {
 		$plugin = self::instance();
 
-		add_action( 'init', array( self::class, 'load_textdomain' ) );
 		add_action( 'init', array( Block::class, 'register' ) );
 		add_action( 'rest_api_init', array( $plugin, 'register_rest' ) );
 
@@ -130,14 +129,6 @@ final class Plugin {
 	public static function late_gravity_forms(): void {
 		remove_action( 'gform_loaded', array( self::class, 'late_gravity_forms' ), 1 );
 		Gravity_Forms::boot();
-	}
-
-	/**
-	 * Translations shipped with the plugin, until translate.wordpress.org has them.
-	 */
-	public static function load_textdomain(): void {
-		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- ships Polish until the directory's translation project exists.
-		load_plugin_textdomain( 'theblue-email-forms', false, dirname( plugin_basename( TBEF_FILE ) ) . '/languages' );
 	}
 
 	/**

@@ -37,7 +37,7 @@ final class Privacy {
 				sprintf(
 					/* translators: %s: link to the theblue.email privacy policy. */
 					__( 'How theblue.email processes these details: %s.', 'theblue-email-forms' ),
-					'<a href="https://theblue.email/privacy-policy/">https://theblue.email/privacy-policy/</a>'
+					'<a href="https://theblue.email/en/theblue-email-privacy-policy/">https://theblue.email/en/theblue-email-privacy-policy/</a>'
 				)
 			) . '</p>';
 

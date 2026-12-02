@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       theblue.email Forms
- * Plugin URI:        https://theblue.email/wordpress
+ * Plugin URI:        https://theblue.email/en/integrations/wordpress/
  * Description:       Place your theblue.email signup forms on your site with a block or a shortcode, and collect newsletter signups from Gravity Forms and Contact Form 7.
  * Version:           1.1.2
  * Requires at least: 6.4

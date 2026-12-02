@@ -32,6 +32,8 @@ A contact form or an order still goes through as usual whatever happens to the n
 
 A theblue.email account on any plan, including Free, and a **Website key** from Integrations in the theblue.email app. A Website key can only list your forms, allow your site on them and pass on signups. It cannot read your subscribers or send email.
 
+More about the plugin, in English, Polish, German and Spanish: [theblue.email/en/integrations/wordpress](https://theblue.email/en/integrations/wordpress/).
+
 = Gravity Forms =
 
 Open a form, then Settings, theblue.email, and add a feed: choose the theblue.email form, map the email and first name fields, and use a consent checkbox as the feed condition. Built on the Gravity Forms Add-On Framework, version 2.5 or later.
@@ -53,7 +55,7 @@ The form script is loaded from theblue.email rather than shipped in the plugin o
 
 Forms on the Free and Starter plans show a small "Powered by theblue.email" link, rendered by the service as part of the form; it is removed on the Pro and Business plans. The plugin adds no link of its own.
 
-theblue.email [terms of service](https://theblue.email/regulamin/) and [privacy policy](https://theblue.email/privacy-policy/).
+theblue.email [terms of service](https://theblue.email/en/terms-and-conditions-for-the-provision-of-electronic-services-by-theblue-email/) and [privacy policy](https://theblue.email/en/theblue-email-privacy-policy/).
 
 == Privacy ==
 

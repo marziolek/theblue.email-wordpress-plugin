@@ -182,7 +182,7 @@ class Settings_Page {
 		$this->guard( 'allow' );
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() above checks the nonce and the capability.
 		$key    = isset( $_POST['tbef_form'] ) ? sanitize_key( wp_unslash( $_POST['tbef_form'] ) ) : '';
-		$result = 1 === preg_match( '/^[a-f0-9]{12}$/', $key )
+		$result = 1 === preg_match( '/^[a-f0-9]{12}\z/', $key )
 			? Rest::allow( $key, $this->client, $this->forms, $this->embed )
 			: array(
 				'ok'      => false,

@@ -90,8 +90,8 @@ final class Contact_Form_7 {
 	 */
 	public static function clean( array $raw ): array {
 		$d    = self::defaults();
-		$name = static fn( $v, string $fallback ): string => is_string( $v ) && 1 === preg_match( '/^[A-Za-z][A-Za-z0-9_:.-]{0,63}$/', trim( $v ) ) ? trim( $v ) : $fallback;
-		$form = is_string( $raw['form'] ?? null ) && 1 === preg_match( '/^[a-f0-9]{12}$/', $raw['form'] ) ? $raw['form'] : '';
+		$name = static fn( $v, string $fallback ): string => is_string( $v ) && 1 === preg_match( '/^[A-Za-z][A-Za-z0-9_:.-]{0,63}\z/', trim( $v ) ) ? trim( $v ) : $fallback;
+		$form = is_string( $raw['form'] ?? null ) && 1 === preg_match( '/^[a-f0-9]{12}\z/', $raw['form'] ) ? $raw['form'] : '';
 
 		// A consent field that was asked for but is not a valid field name must
 		// not quietly become "no consent check": sending is switched off instead.
@@ -233,10 +233,13 @@ final class Contact_Form_7 {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- see above; every value is validated in clean().
-		$raw = wp_unslash( $_POST['tbef'] );
+		// Sanitized here as it is read; clean() then validates each value against
+		// its own strict pattern. Nested values are dropped: every setting is a string.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- see above.
+		$raw = map_deep( wp_unslash( $_POST['tbef'] ), 'sanitize_text_field' );
+		$raw = array_filter( is_array( $raw ) ? $raw : array(), 'is_string' );
 
-		$contact_form->set_properties( array( self::PROPERTY => self::clean( is_array( $raw ) ? $raw : array() ) ) );
+		$contact_form->set_properties( array( self::PROPERTY => self::clean( $raw ) ) );
 	}
 
 	/**

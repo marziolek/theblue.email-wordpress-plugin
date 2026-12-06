@@ -53,7 +53,7 @@ final class Visitor {
 
 		$country = strtoupper( sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ) );
 
-		return 1 === preg_match( '/^[A-Z]{2}$/', $country ) ? $country : '';
+		return 1 === preg_match( '/^[A-Z]{2}\z/', $country ) ? $country : '';
 	}
 
 	/**

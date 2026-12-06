@@ -41,7 +41,7 @@ class Embed {
 	public function markup( string $key, string $css_class = '' ): string {
 		$key = strtolower( trim( $key ) );
 
-		if ( 1 !== preg_match( '/^[a-f0-9]{12}$/', $key ) ) {
+		if ( 1 !== preg_match( '/^[a-f0-9]{12}\z/', $key ) ) {
 			return $this->author_note( __( 'theblue.email: choose a form.', 'theblue-email-forms' ) );
 		}
 

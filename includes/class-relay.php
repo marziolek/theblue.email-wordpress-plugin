@@ -62,7 +62,7 @@ class Relay {
 			return $this->finish( $source, $label, $email, Relay_Result::refused( 'tbef_invalid_email', '' ) );
 		}
 
-		if ( 1 !== preg_match( '/^[a-f0-9]{12}$/', $form_key ) ) {
+		if ( 1 !== preg_match( '/^[a-f0-9]{12}\z/', $form_key ) ) {
 			return $this->finish( $source, $label, $email, Relay_Result::refused( 'tbef_no_target', '' ) );
 		}
 
@@ -72,7 +72,7 @@ class Relay {
 		$ip = false === filter_var( $ip, FILTER_VALIDATE_IP ) ? '' : $ip;
 
 		$country = array_key_exists( 'country', $input ) ? (string) $input['country'] : Visitor::country();
-		$country = 1 === preg_match( '/^[A-Z]{2}$/', $country ) ? $country : '';
+		$country = 1 === preg_match( '/^[A-Z]{2}\z/', $country ) ? $country : '';
 
 		if ( $this->over_rate_limit( $form_key, $ip ) ) {
 			return $this->finish( $source, $label, $email, Relay_Result::refused( 'tbef_rate_limited', '' ) );

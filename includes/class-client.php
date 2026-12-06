@@ -97,7 +97,7 @@ class Client {
 			return new Api_Response( 0, array(), 'tbef_not_connected', __( 'This site is not connected to theblue.email.', 'theblue-email-forms' ) );
 		}
 
-		if ( 1 !== preg_match( '#^site/[a-z0-9/_-]+$#', $path ) ) {
+		if ( 1 !== preg_match( '#^site/[a-z0-9/_-]+\z#', $path ) ) {
 			return new Api_Response( 0, array(), 'tbef_bad_path', __( 'Invalid request.', 'theblue-email-forms' ) );
 		}
 

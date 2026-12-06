@@ -151,7 +151,7 @@ class Forms {
 		$forms = array();
 
 		foreach ( $rows as $row ) {
-			if ( ! is_array( $row ) || ! is_string( $row['public_key'] ?? null ) || 1 !== preg_match( '/^[a-f0-9]{12}$/', $row['public_key'] ) ) {
+			if ( ! is_array( $row ) || ! is_string( $row['public_key'] ?? null ) || 1 !== preg_match( '/^[a-f0-9]{12}\z/', $row['public_key'] ) ) {
 				continue;
 			}
 
@@ -184,7 +184,7 @@ class Forms {
 	private static function clean_domains( array $domains ): array {
 		$clean = array();
 		foreach ( $domains as $domain ) {
-			if ( is_string( $domain ) && 1 === preg_match( '/^[a-z0-9.:-]{1,253}$/', strtolower( trim( $domain ) ) ) ) {
+			if ( is_string( $domain ) && 1 === preg_match( '/^[a-z0-9.:-]{1,253}\z/', strtolower( trim( $domain ) ) ) ) {
 				$clean[] = strtolower( trim( $domain ) );
 			}
 		}

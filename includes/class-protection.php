@@ -37,7 +37,7 @@ final class Protection {
 			. ' <input type="text" name="tbef_hp" value="" tabindex="-1" autocomplete="off"></label></span>';
 
 		foreach ( $targets as $t ) {
-			if ( 1 !== preg_match( '/^[a-z0-9]+-[0-9]+$/', $t['target'] ) ) {
+			if ( 1 !== preg_match( '/^[a-z0-9]+-[0-9]+\z/', $t['target'] ) ) {
 				continue;
 			}
 
@@ -112,7 +112,7 @@ final class Protection {
 		return array(
 			'hp'        => $hp,
 			'pow_salt'  => is_string( $mine['salt'] ?? null ) ? self::clean_salt( $mine['salt'] ) : '',
-			'pow_nonce' => is_string( $mine['nonce'] ?? null ) && 1 === preg_match( '/^[0-9]{1,15}$/', $mine['nonce'] ) ? $mine['nonce'] : '',
+			'pow_nonce' => is_string( $mine['nonce'] ?? null ) && 1 === preg_match( '/^[0-9]{1,15}\z/', $mine['nonce'] ) ? $mine['nonce'] : '',
 		);
 	}
 
@@ -123,6 +123,6 @@ final class Protection {
 	 * @param string $salt The posted salt.
 	 */
 	private static function clean_salt( string $salt ): string {
-		return 1 === preg_match( '/^[A-Za-z0-9._\-]{1,256}$/', $salt ) ? $salt : '';
+		return 1 === preg_match( '/^[A-Za-z0-9._\-]{1,256}\z/', $salt ) ? $salt : '';
 	}
 }

@@ -42,13 +42,13 @@ final class Targets {
 	 * @param string $target e.g. gf-12.
 	 */
 	public static function resolve( string $target ): string {
-		if ( 1 !== preg_match( '/^([a-z0-9]+)-([1-9][0-9]{0,9})$/', $target, $m ) || ! isset( self::$resolvers[ $m[1] ] ) ) {
+		if ( 1 !== preg_match( '/^([a-z0-9]+)-([1-9][0-9]{0,9})\z/', $target, $m ) || ! isset( self::$resolvers[ $m[1] ] ) ) {
 			return '';
 		}
 
 		$key = (string) call_user_func( self::$resolvers[ $m[1] ], (int) $m[2] );
 
-		return 1 === preg_match( '/^[a-f0-9]{12}$/', $key ) ? $key : '';
+		return 1 === preg_match( '/^[a-f0-9]{12}\z/', $key ) ? $key : '';
 	}
 
 	/**

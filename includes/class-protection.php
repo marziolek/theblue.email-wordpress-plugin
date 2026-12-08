@@ -105,14 +105,15 @@ final class Protection {
 	 */
 	public static function posted( string $target ): array {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- public form submission handled by Gravity Forms or Contact Form 7; the proof of work is verified by theblue.email.
-		$hp   = isset( $_POST['tbef_hp'] ) && is_string( $_POST['tbef_hp'] ) ? sanitize_text_field( wp_unslash( $_POST['tbef_hp'] ) ) : '';
-		$mine = isset( $_POST['tbef_pow'][ $target ] ) && is_array( $_POST['tbef_pow'][ $target ] ) ? map_deep( wp_unslash( $_POST['tbef_pow'][ $target ] ), 'sanitize_text_field' ) : array();
+		$hp    = isset( $_POST['tbef_hp'] ) && is_string( $_POST['tbef_hp'] ) ? sanitize_text_field( wp_unslash( $_POST['tbef_hp'] ) ) : '';
+		$salt  = isset( $_POST['tbef_pow'][ $target ]['salt'] ) && is_string( $_POST['tbef_pow'][ $target ]['salt'] ) ? sanitize_text_field( wp_unslash( $_POST['tbef_pow'][ $target ]['salt'] ) ) : '';
+		$nonce = isset( $_POST['tbef_pow'][ $target ]['nonce'] ) && is_string( $_POST['tbef_pow'][ $target ]['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['tbef_pow'][ $target ]['nonce'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		return array(
 			'hp'        => $hp,
-			'pow_salt'  => is_string( $mine['salt'] ?? null ) ? self::clean_salt( $mine['salt'] ) : '',
-			'pow_nonce' => is_string( $mine['nonce'] ?? null ) && 1 === preg_match( '/^[0-9]{1,15}\z/', $mine['nonce'] ) ? $mine['nonce'] : '',
+			'pow_salt'  => self::clean_salt( $salt ),
+			'pow_nonce' => 1 === preg_match( '/^[0-9]{1,15}\z/', $nonce ) ? $nonce : '',
 		);
 	}
 

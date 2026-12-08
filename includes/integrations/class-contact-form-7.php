@@ -89,9 +89,11 @@ final class Contact_Form_7 {
 	 * @return array{enabled: bool, form: string, email_field: string, name_field: string, consent_field: string}
 	 */
 	public static function clean( array $raw ): array {
-		$d    = self::defaults();
-		$name = static fn( $v, string $fallback ): string => is_string( $v ) && 1 === preg_match( '/^[A-Za-z][A-Za-z0-9_:.-]{0,63}\z/', trim( $v ) ) ? trim( $v ) : $fallback;
-		$form = is_string( $raw['form'] ?? null ) && 1 === preg_match( '/^[a-f0-9]{12}\z/', $raw['form'] ) ? $raw['form'] : '';
+		$d       = self::defaults();
+		$enabled = $raw['enabled'] ?? null;
+		$enabled = true === $enabled || '1' === $enabled;
+		$name    = static fn( $v, string $fallback ): string => is_string( $v ) && 1 === preg_match( '/^[A-Za-z][A-Za-z0-9_:.-]{0,63}\z/', trim( $v ) ) ? trim( $v ) : $fallback;
+		$form    = is_string( $raw['form'] ?? null ) && 1 === preg_match( '/^[a-f0-9]{12}\z/', $raw['form'] ) ? $raw['form'] : '';
 
 		// A consent field that was asked for but is not a valid field name must
 		// not quietly become "no consent check": sending is switched off instead.
@@ -100,7 +102,7 @@ final class Contact_Form_7 {
 		$consent_ok    = '' === $consent_raw || '' !== $consent_field;
 
 		return array(
-			'enabled'       => ! empty( $raw['enabled'] ) && '' !== $form && $consent_ok,
+			'enabled'       => $enabled && '' !== $form && $consent_ok,
 			'form'          => $form,
 			'email_field'   => $name( $raw['email_field'] ?? null, $d['email_field'] ),
 			'name_field'    => $name( $raw['name_field'] ?? null, '' ),
@@ -233,11 +235,21 @@ final class Contact_Form_7 {
 			return;
 		}
 
-		// Sanitized here as it is read; clean() then validates each value against
-		// its own strict pattern. Nested values are dropped: every setting is a string.
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- see above.
-		$raw = map_deep( wp_unslash( $_POST['tbef'] ), 'sanitize_text_field' );
-		$raw = array_filter( is_array( $raw ) ? $raw : array(), 'is_string' );
+		// Only the known settings are read, each one sanitized as it is read:
+		// the form key with sanitize_key(), the rest with sanitize_text_field().
+		// clean() then validates each value against its own strict pattern.
+		// Anything else in the posted array, and any value that is not a
+		// string, is ignored.
+		$raw = array();
+		foreach ( array_keys( self::defaults() ) as $setting ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- see above.
+			if ( ! isset( $_POST['tbef'][ $setting ] ) || ! is_string( $_POST['tbef'][ $setting ] ) ) {
+				continue;
+			}
+			$raw[ $setting ] = 'form' === $setting
+				? sanitize_key( wp_unslash( $_POST['tbef'][ $setting ] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- see above.
+				: sanitize_text_field( wp_unslash( $_POST['tbef'][ $setting ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- see above.
+		}
 
 		$contact_form->set_properties( array( self::PROPERTY => self::clean( $raw ) ) );
 	}

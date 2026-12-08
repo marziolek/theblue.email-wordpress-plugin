@@ -206,7 +206,8 @@ class Settings_Page {
 	public function handle_display(): void {
 		$this->guard( 'display' );
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() above checks the nonce and the capability.
-		Admin_Bar::set_enabled( ! empty( $_POST['tbef_admin_bar'] ) );
+		$shown = isset( $_POST['tbef_admin_bar'] ) && is_string( $_POST['tbef_admin_bar'] ) ? sanitize_key( wp_unslash( $_POST['tbef_admin_bar'] ) ) : '';
+		Admin_Bar::set_enabled( '1' === $shown );
 		$this->back( 'success', __( 'Display settings saved.', 'theblue-email-forms' ) );
 	}
 

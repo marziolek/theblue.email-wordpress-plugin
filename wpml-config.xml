@@ -1,0 +1,13 @@
+<wpml-config>
+	<!--
+		The texts an owner types into the plugin's settings, for WPML (String
+		Translation) and Polylang (Languages, Translations), which reads this
+		file too. Built-in texts are translated through the text domain.
+	-->
+	<admin-texts>
+		<key name="tbef_woocommerce_settings">
+			<key name="label" />
+			<key name="description" />
+		</key>
+	</admin-texts>
+</wpml-config>

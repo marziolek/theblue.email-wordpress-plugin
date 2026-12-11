@@ -67,7 +67,8 @@ class WooCommerce_Integration extends \WC_Integration {
 
 		$positions = array_map( static fn( array $p ): string => $p['label'], WooCommerce::positions() );
 		$cart      = array_map( static fn( array $p ): string => $p['label'], WooCommerce::cart_positions() );
-		$defaults  = WooCommerce::defaults();
+		$defaults  = WooCommerce::defaults_to_store();
+		$builtin   = WooCommerce::defaults();
 
 		$this->form_fields = array(
 			'enabled'     => array(
@@ -92,14 +93,15 @@ class WooCommerce_Integration extends \WC_Integration {
 				'title'       => __( 'Checkbox text', 'theblue-email-forms' ),
 				'type'        => 'text',
 				'default'     => $defaults['label'],
-				'description' => __( 'A link and bold or italic text are allowed, e.g. to your privacy policy. The block checkout shows the text without links.', 'theblue-email-forms' ),
+				'placeholder' => $builtin['label'],
+				'description' => __( 'A link and bold or italic text are allowed, e.g. to your privacy policy. The block checkout shows the text without links. Leave it empty to show the text above in each visitor\'s language. On a multilingual site, translate your own text in WPML (String Translation) or Polylang (Languages, Translations).', 'theblue-email-forms' ),
 				'css'         => 'width: 100%; max-width: 40em;',
 			),
 			'description' => array(
 				'title'       => __( 'Text under the checkbox', 'theblue-email-forms' ),
 				'type'        => 'textarea',
-				'default'     => '',
-				'description' => __( 'Optional, e.g. "Unsubscribe at any time." Shown on the classic checkout and the cart page.', 'theblue-email-forms' ),
+				'default'     => $defaults['description'],
+				'description' => __( 'Optional, e.g. "Unsubscribe at any time." Shown on the classic checkout and the cart page. Translated like the checkbox text.', 'theblue-email-forms' ),
 				'css'         => 'width: 100%; max-width: 40em;',
 			),
 			'position'    => array(

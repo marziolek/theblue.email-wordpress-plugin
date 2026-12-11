@@ -112,6 +112,10 @@ Open theblue.email in the admin menu and untick "Show a theblue.email link in th
 
 It is stored encrypted and never shown again in full. Code running on your site can still read it, which is why a Website key can do nothing but forms. Revoke it in theblue.email at any time.
 
+= My shop is multilingual. How do I translate the newsletter checkbox? =
+
+Leave the checkbox text empty and the built-in text shows in each visitor's language. If you write your own text, translate it with WPML (WPML, String Translation) or Polylang (Languages, Translations): the plugin tells both which of its settings are text, so they list the checkbox text and the line under it.
+
 == Screenshots ==
 
 1. The theblue.email page: the connection, your forms with their shortcodes, and the "Allow this site" button.
@@ -123,6 +127,7 @@ It is stored encrypted and never shown again in full. Code running on your site 
 
 = 1.1.4 =
 * A newsletter checkbox for WooCommerce: classic and block checkout, optionally the cart page, with your own text and position. Set it up under WooCommerce, Settings, Integration, theblue.email.
+* The checkbox text can be translated with WPML or Polylang; left empty, it shows in each visitor's language.
 
 = 1.1.3 =
 * Every setting posted from the Contact Form 7 tab and the Display setting is read on its own, sanitized as it is read and checked against the values it may take.

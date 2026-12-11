@@ -228,6 +228,20 @@ final class WooCommerce {
 	}
 
 	/**
+	 * The defaults the settings screen saves. The texts stay empty, so the
+	 * built-in ones are shown in each visitor's language; a text the owner
+	 * types is translated with WPML or Polylang (see wpml-config.xml).
+	 *
+	 * @return array{enabled: bool, form: string, label: string, description: string, position: string, cart: string}
+	 */
+	public static function defaults_to_store(): array {
+		return array(
+			'label'       => '',
+			'description' => '',
+		) + self::defaults();
+	}
+
+	/**
 	 * The settings, validated as they are read.
 	 *
 	 * @return array{enabled: bool, form: string, label: string, description: string, position: string, cart: string}

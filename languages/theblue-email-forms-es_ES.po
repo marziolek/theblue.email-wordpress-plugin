@@ -1,0 +1,754 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: theblue.email Forms 1.1.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/theblue-email-forms\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-12-11 12:34+0000\n"
+"X-Domain: theblue-email-forms\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: theblue-email-forms.php
+msgid "theblue.email Forms"
+msgstr "theblue.email Forms"
+
+#. Plugin URI of the plugin
+#: theblue-email-forms.php
+msgid "https://theblue.email/en/integrations/wordpress/"
+msgstr "https://theblue.email/en/integrations/wordpress/"
+
+#. Description of the plugin
+#: theblue-email-forms.php
+msgid "Place your theblue.email signup forms on your site with a block or a shortcode, and collect newsletter signups from Gravity Forms, Contact Form 7 and the WooCommerce checkout."
+msgstr "Coloca tus formularios de registro de theblue.email en tu sitio con un bloque o un shortcode, y recoge suscripciones al newsletter desde Gravity Forms, Contact Form 7 y la página de pago de WooCommerce."
+
+#. Author of the plugin
+#: theblue-email-forms.php
+#: includes/class-admin-bar.php:89
+#: includes/class-settings-page.php:67
+#: includes/class-settings-page.php:68
+#: includes/class-settings-page.php:293
+#: includes/class-site-health.php:61
+#: includes/integrations/class-woocommerce-integration.php:32
+msgid "theblue.email"
+msgstr "theblue.email"
+
+#. Author URI of the plugin
+#: theblue-email-forms.php
+msgid "https://theblue.email"
+msgstr "https://theblue.email"
+
+#: includes/class-admin-bar.php:92
+#: includes/class-site-health.php:65
+#: includes/integrations/class-contact-form-7.php:179
+#: includes/integrations/class-gravity-forms-addon.php:150
+#: includes/integrations/class-woocommerce-integration.php:82
+msgid "theblue.email settings"
+msgstr "Ajustes de theblue.email"
+
+#: includes/class-client.php:97
+msgid "This site is not connected to theblue.email."
+msgstr "Este sitio no está conectado a theblue.email."
+
+#: includes/class-client.php:101
+msgid "Invalid request."
+msgstr "Solicitud no válida."
+
+#. translators: %s: the error from the HTTP library.
+#: includes/class-client.php:129
+msgid "Could not reach theblue.email: %s"
+msgstr "No se pudo conectar con theblue.email: %s"
+
+#: includes/class-client.php:137
+msgid "theblue.email sent an unexpected answer."
+msgstr "theblue.email envió una respuesta inesperada."
+
+#. translators: %d: HTTP status code.
+#: includes/class-client.php:160
+msgid "theblue.email answered with an error (%d)."
+msgstr "theblue.email respondió con un error (%d)."
+
+#: includes/class-embed.php:45
+msgid "theblue.email: choose a form."
+msgstr "theblue.email: elige un formulario."
+
+#: includes/class-embed.php:54
+msgid "theblue.email: this form is a draft and is not shown."
+msgstr "theblue.email: este formulario es un borrador y no se muestra."
+
+#: includes/class-notices.php:52
+msgid "theblue.email Forms is active. Connect your theblue.email account to place your forms."
+msgstr "theblue.email Forms está activo. Conecta tu cuenta de theblue.email para colocar tus formularios."
+
+#: includes/class-notices.php:52
+#: includes/class-settings-page.php:351
+#: blocks/form/editor.js:95
+msgid "Connect"
+msgstr "Conectar"
+
+#: includes/class-notices.php:62
+msgid "theblue.email no longer accepts this site's key, so new signups from Gravity Forms, Contact Form 7 and WooCommerce are not being sent."
+msgstr "theblue.email ya no acepta la clave de este sitio, así que las nuevas suscripciones desde Gravity Forms, Contact Form 7 y WooCommerce no se están enviando."
+
+#: includes/class-notices.php:62
+msgid "Fix the connection"
+msgstr "Arreglar la conexión"
+
+#. translators: 1: comma-separated form names, 2: this site's hostname.
+#: includes/class-notices.php:79
+msgid "These theblue.email forms are placed on your pages but do not allow %2$s, so visitors see a short message instead: %1$s."
+msgstr "Estos formularios de theblue.email están colocados en tus páginas pero no permiten %2$s, así que los visitantes ven un breve aviso en su lugar: %1$s."
+
+#: includes/class-notices.php:83
+#: includes/class-settings-page.php:426
+#: blocks/form/editor.js:129
+msgid "Allow this site"
+msgstr "Permitir este sitio"
+
+#: includes/class-plugin.php:153
+msgid "theblue.email Forms needs the sodium or OpenSSL PHP extension."
+msgstr "theblue.email Forms necesita la extensión de PHP sodium u OpenSSL."
+
+#: includes/class-privacy.php:34
+msgid "Newsletter signup forms on this site are provided by theblue.email. When you open a page with such a form, your browser loads the form and its script from theblue.email. When you sign up, the address and first name you enter are sent to theblue.email, together with your IP address and the page you signed up on, and you receive an email asking you to confirm. You join the newsletter only once you confirm."
+msgstr "Los formularios de suscripción al newsletter de este sitio los proporciona theblue.email. Cuando abres una página con uno de estos formularios, tu navegador carga el formulario y su script desde theblue.email. Cuando te suscribes, la dirección y el nombre que introduces se envían a theblue.email, junto con tu dirección IP y la página en la que te suscribiste, y recibes un correo pidiéndote que confirmes. Solo te unes al newsletter una vez que confirmas."
+
+#: includes/class-privacy.php:35
+msgid "If you tick a newsletter box on another form of this site (for example a contact or order form), the same details are sent to theblue.email from this site's server after you submit it."
+msgstr "Si marcas una casilla de newsletter en otro formulario de este sitio (por ejemplo, un formulario de contacto o de pedido), los mismos datos se envían a theblue.email desde el servidor de este sitio después de enviarlo."
+
+#. translators: %s: link to the theblue.email privacy policy.
+#: includes/class-privacy.php:39
+msgid "How theblue.email processes these details: %s."
+msgstr "Cómo trata theblue.email estos datos: %s."
+
+#: includes/class-protection.php:40
+msgid "Leave this field empty"
+msgstr "Deja este campo vacío"
+
+#: includes/class-rest.php:153
+msgid "This site has no hostname to allow."
+msgstr "Este sitio no tiene un nombre de host que permitir."
+
+#. translators: %s: this site's hostname.
+#: includes/class-rest.php:175
+msgid "%s can now show this form."
+msgstr "%s ya puede mostrar este formulario."
+
+#: includes/class-settings-page.php:88
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/class-settings-page.php:137
+msgid "That does not look like a theblue.email key. It starts with tbe_ followed by 32 letters and digits."
+msgstr "Eso no parece una clave de theblue.email. Empieza por tbe_ seguido de 32 letras y dígitos."
+
+#: includes/class-settings-page.php:147
+msgid "This server cannot encrypt the key (it needs the sodium or OpenSSL PHP extension)."
+msgstr "Este servidor no puede cifrar la clave (necesita la extensión de PHP sodium u OpenSSL)."
+
+#: includes/class-settings-page.php:154
+msgid "Connected. Your forms are listed below."
+msgstr "Conectado. Tus formularios aparecen a continuación."
+
+#: includes/class-settings-page.php:155
+msgid "Connected, but the forms could not be loaded yet. Use Refresh forms."
+msgstr "Conectado, pero los formularios aún no se han podido cargar. Usa «Actualizar formularios»."
+
+#: includes/class-settings-page.php:166
+msgid "Disconnected. Forms already placed on pages keep working; revoke the key in theblue.email if you no longer need it."
+msgstr "Desconectado. Los formularios ya colocados en páginas siguen funcionando. Revoca la clave en theblue.email si ya no la necesitas."
+
+#: includes/class-settings-page.php:175
+msgid "Forms refreshed."
+msgstr "Formularios actualizados."
+
+#: includes/class-settings-page.php:189
+msgid "Form not found."
+msgstr "Formulario no encontrado."
+
+#: includes/class-settings-page.php:200
+msgid "Activity cleared."
+msgstr "Actividad borrada."
+
+#: includes/class-settings-page.php:211
+msgid "Display settings saved."
+msgstr "Ajustes de visualización guardados."
+
+#: includes/class-settings-page.php:221
+msgid "You do not have permission to do that."
+msgstr "No tienes permiso para hacer eso."
+
+#: includes/class-settings-page.php:334
+msgid "The stored key can no longer be read, usually because the site's security keys changed. Paste the key again."
+msgstr "La clave guardada ya no se puede leer, normalmente porque cambiaron las claves de seguridad del sitio. Pega la clave de nuevo."
+
+#: includes/class-settings-page.php:337
+msgid "Connect your theblue.email account"
+msgstr "Conecta tu cuenta de theblue.email"
+
+#. translators: %s: link to theblue.email.
+#: includes/class-settings-page.php:342
+msgid "In %s, open Integrations and generate a <strong>Website key</strong>. It works on every plan."
+msgstr "En %s, abre Integraciones y genera una <strong>clave del sitio web</strong>. Funciona en todos los planes."
+
+#: includes/class-settings-page.php:346
+msgid "Paste it here and connect."
+msgstr "Pégala aquí y conecta."
+
+#: includes/class-settings-page.php:349
+msgid "Website key"
+msgstr "Clave del sitio web"
+
+#: includes/class-settings-page.php:354
+msgid "The key is stored encrypted and is never shown again in full. A Website key can only read your forms, allow this site on them and pass on signups; it cannot read your subscribers or send email."
+msgstr "La clave se guarda cifrada y nunca se vuelve a mostrar completa. Una clave del sitio web solo puede leer tus formularios, permitir este sitio en ellos y transmitir suscripciones. No puede leer tus suscriptores ni enviar correos."
+
+#: includes/class-settings-page.php:369
+#: blocks/form/editor.js:141
+msgid "Refresh forms"
+msgstr "Actualizar formularios"
+
+#: includes/class-settings-page.php:372
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#: includes/class-settings-page.php:376
+msgid "theblue.email no longer accepts this key. It may have been revoked. Disconnect and connect again with a new Website key."
+msgstr "theblue.email ya no acepta esta clave. Puede que se haya revocado. Desconecta y vuelve a conectar con una nueva clave del sitio web."
+
+#: includes/class-settings-page.php:380
+msgid "Account"
+msgstr "Cuenta"
+
+#: includes/class-settings-page.php:385
+msgid "Plan"
+msgstr "Plan"
+
+#: includes/class-settings-page.php:386
+msgid "Key"
+msgstr "Clave"
+
+#: includes/class-settings-page.php:387
+#: includes/class-settings-page.php:409
+msgid "This site"
+msgstr "Este sitio"
+
+#: includes/class-settings-page.php:397
+msgid "Your forms"
+msgstr "Tus formularios"
+
+#: includes/class-settings-page.php:398
+msgid "Add the \"theblue.email form\" block to a page, or paste a shortcode. A form shows only on sites on its allowed domains."
+msgstr "Añade el bloque «Formulario de theblue.email» a una página o pega un shortcode. Un formulario solo se muestra en los sitios de sus dominios permitidos."
+
+#: includes/class-settings-page.php:401
+msgid "No forms yet. Create one under Forms in theblue.email, then refresh."
+msgstr "Aún no hay formularios. Crea uno en Formularios de theblue.email y luego actualiza."
+
+#: includes/class-settings-page.php:406
+#: includes/class-settings-page.php:494
+#: blocks/form/editor.js:117
+msgid "Form"
+msgstr "Formulario"
+
+#: includes/class-settings-page.php:407
+msgid "Status"
+msgstr "Estado"
+
+#: includes/class-settings-page.php:408
+msgid "List"
+msgstr "Lista"
+
+#: includes/class-settings-page.php:410
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: includes/class-settings-page.php:418
+msgid "Live"
+msgstr "Activo"
+
+#: includes/class-settings-page.php:418
+msgid "Draft"
+msgstr "Borrador"
+
+#: includes/class-settings-page.php:422
+msgid "Allowed"
+msgstr "Permitido"
+
+#: includes/class-settings-page.php:430
+msgid "Copy"
+msgstr "Copiar"
+
+#. translators: %s: how long ago, e.g. 5 mins.
+#: includes/class-settings-page.php:438
+msgid "Loaded %s ago."
+msgstr "Cargado hace %s."
+
+#: includes/class-settings-page.php:448
+msgid "Signups from other form plugins"
+msgstr "Suscripciones desde otros plugins de formularios"
+
+#: includes/class-settings-page.php:449
+msgid "Send the people who fill in a contact, order or registration form to a theblue.email form. Each signup gets the same protection as a theblue.email form: a hidden honeypot field, an invisible proof-of-work check in the visitor's browser, rate limits, and double opt-in, so nobody joins a list without confirming."
+msgstr "Envía a un formulario de theblue.email a quienes rellenan un formulario de contacto, de pedido o de registro. Cada suscripción recibe la misma protección que un formulario de theblue.email: un campo trampa (honeypot) oculto, una comprobación invisible de prueba de trabajo en el navegador del visitante, límites de frecuencia y doble opt-in, para que nadie entre en una lista sin confirmar."
+
+#: includes/class-settings-page.php:455
+msgid "Open a form, then Settings, theblue.email, and add a feed. Use a consent checkbox as the feed condition."
+msgstr "Abre un formulario, luego Ajustes, theblue.email, y añade un feed. Usa una casilla de consentimiento como condición del feed."
+
+#: includes/class-settings-page.php:460
+msgid "Edit a contact form and open the theblue.email tab. Add an [acceptance newsletter optional] field and name it as the consent field."
+msgstr "Edita un formulario de contacto y abre la pestaña theblue.email. Añade un campo [acceptance newsletter optional] e indícalo como campo de consentimiento."
+
+#: includes/class-settings-page.php:465
+msgid "Open WooCommerce, Settings, Integration, theblue.email to add a newsletter checkbox to the checkout and the cart, with your own text and position."
+msgstr "Abre WooCommerce, Ajustes, Integración, theblue.email para añadir una casilla de newsletter a la página de pago y al carrito, con tu propio texto y posición."
+
+#: includes/class-settings-page.php:472
+msgid "active"
+msgstr "activo"
+
+#: includes/class-settings-page.php:473
+msgid "not installed"
+msgstr "no instalado"
+
+#: includes/class-settings-page.php:486
+msgid "Recent signups from other form plugins"
+msgstr "Suscripciones recientes desde otros plugins de formularios"
+
+#: includes/class-settings-page.php:489
+msgid "Nothing yet."
+msgstr "Nada todavía."
+
+#: includes/class-settings-page.php:494
+msgid "When"
+msgstr "Cuándo"
+
+#: includes/class-settings-page.php:494
+msgid "Address"
+msgstr "Dirección"
+
+#: includes/class-settings-page.php:494
+msgid "Result"
+msgstr "Resultado"
+
+#: includes/class-settings-page.php:513
+msgid "Clear"
+msgstr "Borrar"
+
+#: includes/class-settings-page.php:521
+msgid "Display"
+msgstr "Visualización"
+
+#: includes/class-settings-page.php:524
+msgid "Show a theblue.email link in the toolbar at the top of the screen"
+msgstr "Mostrar un enlace a theblue.email en la barra de herramientas de la parte superior de la pantalla"
+
+#: includes/class-settings-page.php:525
+msgid "Only people who can manage this site see it."
+msgstr "Solo lo ven las personas que pueden administrar este sitio."
+
+#: includes/class-settings-page.php:527
+msgid "Save"
+msgstr "Guardar"
+
+#: includes/class-settings-page.php:539
+msgid "Sent, confirmation email on its way"
+msgstr "Enviado, el correo de confirmación está en camino"
+
+#: includes/class-settings-page.php:543
+#: includes/class-settings-page.php:544
+msgid "Refused: the hidden field was filled in (a bot)"
+msgstr "Rechazado: se rellenó el campo oculto (un bot)"
+
+#: includes/class-settings-page.php:545
+#: includes/class-settings-page.php:546
+msgid "Refused: not a valid address"
+msgstr "Rechazado: no es una dirección válida"
+
+#: includes/class-settings-page.php:547
+msgid "Refused: too many signups from one visitor"
+msgstr "Rechazado: demasiadas suscripciones de un mismo visitante"
+
+#: includes/class-settings-page.php:548
+msgid "Refused: too many attempts"
+msgstr "Rechazado: demasiados intentos"
+
+#: includes/class-settings-page.php:549
+msgid "Refused: the browser check was missing or out of date (JavaScript off, or the page was open for over an hour)"
+msgstr "Rechazado: faltaba la comprobación del navegador o estaba caducada (JavaScript desactivado o la página estuvo abierta más de una hora)"
+
+#: includes/class-settings-page.php:550
+msgid "Waiting: the form is under attack, so the visitor was asked to finish a check on theblue.email"
+msgstr "En espera: el formulario está bajo ataque, así que se pidió al visitante que completara una comprobación en theblue.email"
+
+#: includes/class-settings-page.php:551
+msgid "Refused: the theblue.email form is a draft or was deleted"
+msgstr "Rechazado: el formulario de theblue.email es un borrador o se eliminó"
+
+#: includes/class-settings-page.php:552
+msgid "Refused: the key was revoked"
+msgstr "Rechazado: la clave fue revocada"
+
+#: includes/class-settings-page.php:553
+msgid "Refused: the theblue.email subscription has ended"
+msgstr "Rechazado: la suscripción a theblue.email ha terminado"
+
+#: includes/class-settings-page.php:554
+msgid "Failed: theblue.email could not be reached"
+msgstr "Error: no se pudo conectar con theblue.email"
+
+#: includes/class-settings-page.php:555
+msgid "Failed: this site is not connected"
+msgstr "Error: este sitio no está conectado"
+
+#: includes/class-settings-page.php:556
+msgid "Failed: no theblue.email form is chosen"
+msgstr "Error: no se ha elegido ningún formulario de theblue.email"
+
+#: includes/class-settings-page.php:557
+msgid "Failed: an error on this site; the order went through"
+msgstr "Error: un fallo en este sitio. El pedido se realizó igualmente"
+
+#. translators: %s: reason code.
+#: includes/class-settings-page.php:561
+msgid "Refused (%s)"
+msgstr "Rechazado (%s)"
+
+#: includes/class-site-health.php:44
+msgid "theblue.email connection"
+msgstr "Conexión con theblue.email"
+
+#: includes/class-site-health.php:58
+msgid "This site is connected to theblue.email"
+msgstr "Este sitio está conectado a theblue.email"
+
+#: includes/class-site-health.php:64
+msgid "Forms and signups from Gravity Forms, Contact Form 7 and WooCommerce reach your theblue.email account."
+msgstr "Los formularios y las suscripciones desde Gravity Forms, Contact Form 7 y WooCommerce llegan a tu cuenta de theblue.email."
+
+#: includes/class-site-health.php:70
+msgid "This site is not connected to theblue.email"
+msgstr "Este sitio no está conectado a theblue.email"
+
+#: includes/class-site-health.php:72
+msgid "Connect a Website key to place forms and pass on signups."
+msgstr "Conecta una clave del sitio web para colocar formularios y transmitir suscripciones."
+
+#: includes/class-site-health.php:79
+msgid "theblue.email does not answer this site"
+msgstr "theblue.email no responde a este sitio"
+
+#: includes/integrations/class-contact-form-7.php:172
+msgid "theblue.email newsletter signups"
+msgstr "Suscripciones al newsletter de theblue.email"
+
+#. translators: %s: link to the plugin's settings page.
+#: includes/integrations/class-contact-form-7.php:178
+#: includes/integrations/class-gravity-forms-addon.php:149
+#: includes/integrations/class-woocommerce-integration.php:81
+msgid "Connect this site to theblue.email first: %s"
+msgstr "Primero conecta este sitio a theblue.email: %s"
+
+#: includes/integrations/class-contact-form-7.php:185
+msgid "Send the people who submit this form to a theblue.email form. They get its confirmation email and join its list only once they confirm. The message itself is sent as usual."
+msgstr "Envía a un formulario de theblue.email a quienes envían este formulario. Reciben su correo de confirmación y solo entran en su lista una vez que confirman. El mensaje en sí se envía como siempre."
+
+#: includes/integrations/class-contact-form-7.php:188
+msgid "Send signups"
+msgstr "Enviar suscripciones"
+
+#: includes/integrations/class-contact-form-7.php:188
+msgid "Send to theblue.email"
+msgstr "Enviar a theblue.email"
+
+#: includes/integrations/class-contact-form-7.php:190
+#: includes/integrations/class-gravity-forms-addon.php:173
+#: includes/integrations/class-gravity-forms-addon.php:251
+#: includes/integrations/class-woocommerce-integration.php:86
+#: blocks/form/editor.js:89
+#: blocks/form/editor.js:94
+#: blocks/form/editor.js:134
+#: blocks/form/editor.js:149
+msgid "theblue.email form"
+msgstr "Formulario de theblue.email"
+
+#: includes/integrations/class-contact-form-7.php:190
+#: includes/integrations/class-gravity-forms-addon.php:223
+#: includes/integrations/class-woocommerce-integration.php:54
+#: blocks/form/editor.js:104
+msgid "Choose a form"
+msgstr "Elige un formulario"
+
+#. translators: %s: form name.
+#: includes/integrations/class-contact-form-7.php:195
+#: includes/integrations/class-gravity-forms-addon.php:232
+#: includes/integrations/class-woocommerce-integration.php:62
+#: blocks/form/editor.js:106
+msgid "%s (draft)"
+msgstr "%s (borrador)"
+
+#: includes/integrations/class-contact-form-7.php:202
+msgid "Email field"
+msgstr "Campo de correo"
+
+#: includes/integrations/class-contact-form-7.php:202
+msgid "The name of the field with the address, e.g. your-email."
+msgstr "El nombre del campo con la dirección, p. ej. your-email."
+
+#: includes/integrations/class-contact-form-7.php:203
+msgid "First name field"
+msgstr "Campo de nombre"
+
+#: includes/integrations/class-contact-form-7.php:203
+msgid "Optional, e.g. your-name."
+msgstr "Opcional, p. ej. your-name."
+
+#: includes/integrations/class-contact-form-7.php:204
+msgid "Consent field"
+msgstr "Campo de consentimiento"
+
+#: includes/integrations/class-contact-form-7.php:204
+msgid "The name of an acceptance or checkbox field such as [acceptance newsletter optional]. When set, only people who tick it are sent. Recommended on a contact form."
+msgstr "El nombre de un campo de aceptación o casilla como [acceptance newsletter optional]. Si se indica, solo se envía a quienes lo marcan. Recomendado en un formulario de contacto."
+
+#: includes/integrations/class-contact-form-7.php:218
+msgid "This form has no field with that email field name."
+msgstr "Este formulario no tiene ningún campo con ese nombre de campo de correo."
+
+#: includes/integrations/class-contact-form-7.php:222
+msgid "This form has no field with that consent field name, so nobody will be sent."
+msgstr "Este formulario no tiene ningún campo con ese nombre de campo de consentimiento, así que no se enviará a nadie."
+
+#: includes/integrations/class-gravity-forms-addon.php:162
+msgid "theblue.email signups"
+msgstr "Suscripciones de theblue.email"
+
+#: includes/integrations/class-gravity-forms-addon.php:166
+#: includes/integrations/class-gravity-forms-addon.php:250
+msgid "Name"
+msgstr "Nombre"
+
+#: includes/integrations/class-gravity-forms-addon.php:177
+msgid "Signups join this form's list and get its confirmation email, as if they had used the form itself. The form must be live."
+msgstr "Las suscripciones entran en la lista de este formulario y reciben su correo de confirmación, como si hubieran usado el propio formulario. El formulario debe estar activo."
+
+#: includes/integrations/class-gravity-forms-addon.php:181
+msgid "Fields"
+msgstr "Campos"
+
+#: includes/integrations/class-gravity-forms-addon.php:186
+msgid "Email address"
+msgstr "Dirección de correo"
+
+#: includes/integrations/class-gravity-forms-addon.php:192
+msgid "First name"
+msgstr "Nombre"
+
+#: includes/integrations/class-gravity-forms-addon.php:199
+msgid "Consent"
+msgstr "Consentimiento"
+
+#: includes/integrations/class-gravity-forms-addon.php:201
+msgid "Send to theblue.email only when a condition is met"
+msgstr "Enviar a theblue.email solo cuando se cumpla una condición"
+
+#: includes/integrations/class-gravity-forms-addon.php:202
+msgid "Send to theblue.email if"
+msgstr "Enviar a theblue.email si"
+
+#: includes/integrations/class-gravity-forms-addon.php:203
+msgid "On a contact or order form, add a checkbox such as \"Send me the newsletter\" and use it here. Everyone gets a confirmation email and joins only once they confirm."
+msgstr "En un formulario de contacto o de pedido, añade una casilla como «Quiero recibir el newsletter» y úsala aquí. Todos reciben un correo de confirmación y solo se unen una vez que confirman."
+
+#: includes/integrations/class-gravity-forms-addon.php:305
+msgid "Sent to theblue.email. The confirmation email is on its way."
+msgstr "Enviado a theblue.email. El correo de confirmación está en camino."
+
+#. translators: 1: reason code, 2: message from theblue.email.
+#: includes/integrations/class-gravity-forms-addon.php:316
+msgid "Not sent to theblue.email (%1$s). %2$s"
+msgstr "No enviado a theblue.email (%1$s). %2$s"
+
+#: includes/integrations/class-gravity-forms-addon.php:347
+#: includes/integrations/class-woocommerce.php:740
+msgid "Continue"
+msgstr "Continuar"
+
+#: includes/integrations/class-woocommerce-integration.php:33
+msgid "A newsletter checkbox on the checkout. A buyer who ticks it is sent to a theblue.email form when the order is placed and joins its list once they confirm by email. The order goes through whatever happens to the signup."
+msgstr "Una casilla de newsletter en la página de pago. Quien la marca se envía a un formulario de theblue.email al realizar el pedido y entra en su lista una vez que confirma por correo. El pedido se realiza pase lo que pase con la suscripción."
+
+#: includes/integrations/class-woocommerce-integration.php:75
+msgid "Newsletter checkbox"
+msgstr "Casilla de newsletter"
+
+#: includes/integrations/class-woocommerce-integration.php:77
+msgid "Show the checkbox and send the buyers who tick it to theblue.email"
+msgstr "Mostrar la casilla y enviar a theblue.email a los compradores que la marquen"
+
+#: includes/integrations/class-woocommerce-integration.php:90
+msgid "Buyers join this form's list and get its confirmation email. It must be live."
+msgstr "Los compradores entran en la lista de este formulario y reciben su correo de confirmación. Debe estar activo."
+
+#: includes/integrations/class-woocommerce-integration.php:93
+msgid "Checkbox text"
+msgstr "Texto de la casilla"
+
+#: includes/integrations/class-woocommerce-integration.php:97
+msgid "A link and bold or italic text are allowed, e.g. to your privacy policy. The block checkout shows the text without links. Leave it empty to show the text above in each visitor's language. On a multilingual site, translate your own text in WPML (String Translation) or Polylang (Languages, Translations)."
+msgstr "Se permiten un enlace y texto en negrita o cursiva, p. ej. a tu política de privacidad. El pago con bloques muestra el texto sin enlaces. Déjalo vacío para mostrar el texto de arriba en el idioma de cada visitante. En un sitio multilingüe, traduce tu propio texto en WPML (String Translation) o Polylang (Idiomas, Traducciones)."
+
+#: includes/integrations/class-woocommerce-integration.php:101
+msgid "Text under the checkbox"
+msgstr "Texto bajo la casilla"
+
+#: includes/integrations/class-woocommerce-integration.php:104
+msgid "Optional, e.g. \"Unsubscribe at any time.\" Shown on the classic checkout and the cart page. Translated like the checkbox text."
+msgstr "Opcional, p. ej. «Puedes darte de baja en cualquier momento.» Se muestra en el pago clásico y en la página del carrito. Se traduce como el texto de la casilla."
+
+#: includes/integrations/class-woocommerce-integration.php:108
+msgid "Place on the checkout"
+msgstr "Posición en la página de pago"
+
+#: includes/integrations/class-woocommerce-integration.php:112
+msgid "For the classic checkout. The block checkout shows the checkbox under \"Additional order information\", above the Place order button."
+msgstr "Para el pago clásico. El pago con bloques muestra la casilla en «Información adicional del pedido», encima del botón «Realizar el pedido»."
+
+#: includes/integrations/class-woocommerce-integration.php:115
+msgid "Place on the cart page"
+msgstr "Posición en la página del carrito"
+
+#: includes/integrations/class-woocommerce-integration.php:119
+msgid "A tick on the cart page is carried to the checkout, where the box shows ticked next to the buyer's address. The block cart shows it below the cart."
+msgstr "Una casilla marcada en la página del carrito se lleva a la página de pago, donde aparece marcada junto a la dirección del comprador. El carrito con bloques la muestra debajo del carrito."
+
+#: includes/integrations/class-woocommerce.php:153
+msgid "Under the email address"
+msgstr "Debajo de la dirección de correo"
+
+#: includes/integrations/class-woocommerce.php:158
+msgid "After the billing details"
+msgstr "Después de los detalles de facturación"
+
+#: includes/integrations/class-woocommerce.php:163
+msgid "After the order notes"
+msgstr "Después de las notas del pedido"
+
+#: includes/integrations/class-woocommerce.php:168
+msgid "Before the payment methods"
+msgstr "Antes de los métodos de pago"
+
+#: includes/integrations/class-woocommerce.php:173
+msgid "Above the Place order button"
+msgstr "Encima del botón «Realizar el pedido»"
+
+#: includes/integrations/class-woocommerce.php:178
+msgid "Below the Place order button"
+msgstr "Debajo del botón «Realizar el pedido»"
+
+#: includes/integrations/class-woocommerce.php:194
+msgid "Not on the cart page"
+msgstr "No en la página del carrito"
+
+#: includes/integrations/class-woocommerce.php:199
+msgid "Above the Proceed to checkout button"
+msgstr "Encima del botón «Finalizar compra»"
+
+#: includes/integrations/class-woocommerce.php:204
+msgid "Below the Proceed to checkout button"
+msgstr "Debajo del botón «Finalizar compra»"
+
+#: includes/integrations/class-woocommerce.php:209
+msgid "Below the cart table"
+msgstr "Debajo de la tabla del carrito"
+
+#: includes/integrations/class-woocommerce.php:223
+msgid "Sign me up for the newsletter"
+msgstr "Quiero suscribirme al newsletter"
+
+#: includes/integrations/class-woocommerce.php:689
+msgid "Newsletter: sent to theblue.email. The confirmation email is on its way."
+msgstr "Newsletter: enviado a theblue.email. El correo de confirmación está en camino."
+
+#. translators: 1: reason code, 2: message from theblue.email.
+#: includes/integrations/class-woocommerce.php:692
+msgid "Newsletter: not sent to theblue.email (%1$s). %2$s"
+msgstr "Newsletter: no enviado a theblue.email (%1$s). %2$s"
+
+#. translators: %s: order number.
+#: includes/integrations/class-woocommerce.php:712
+msgid "Order %s"
+msgstr "Pedido %s"
+
+#: blocks/form/editor.js:46
+msgid "Could not load your forms."
+msgstr "No se pudieron cargar tus formularios."
+
+#: blocks/form/editor.js:71
+msgid "Your theblue.email form appears here on the published page."
+msgstr "Tu formulario de theblue.email aparece aquí en la página publicada."
+
+#: blocks/form/editor.js:72
+msgid "This form is a draft in theblue.email and is not shown on the page."
+msgstr "Este formulario es un borrador en theblue.email y no se muestra en la página."
+
+#: blocks/form/editor.js:94
+msgid "Connect this site to your theblue.email account to choose a form."
+msgstr "Conecta este sitio a tu cuenta de theblue.email para elegir un formulario."
+
+#: blocks/form/editor.js:113
+msgid "Could not allow this site."
+msgstr "No se pudo permitir este sitio."
+
+#. translators: %s: this site's hostname.
+#: blocks/form/editor.js:128
+msgid "This form is not allowed on %s yet, so visitors would see a short message instead of it."
+msgstr "Este formulario aún no está permitido en %s, así que los visitantes verían un breve aviso en su lugar."
+
+#. translators: %s: name of the theblue.email list.
+#: blocks/form/editor.js:137
+msgid "List: %s"
+msgstr "Lista: %s"
+
+#: blocks/form/editor.js:150
+msgid "Choose which form to show."
+msgstr "Elige qué formulario mostrar."
+
+#: blocks/form/editor.js:150
+msgid "There are no forms in your theblue.email account yet. Create one under Forms in theblue.email."
+msgstr "Aún no hay formularios en tu cuenta de theblue.email. Crea uno en Formularios de theblue.email."
+
+#: blocks/form/block.json
+msgctxt "block title"
+msgid "theblue.email form"
+msgstr "Formulario de theblue.email"
+
+#: blocks/form/block.json
+msgctxt "block description"
+msgid "A signup form from your theblue.email account."
+msgstr "Un formulario de registro de tu cuenta de theblue.email."
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "newsletter"
+msgstr "newsletter"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "signup"
+msgstr "registro"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "subscribe"
+msgstr "suscribirse"
+
+#: blocks/form/block.json
+msgctxt "block keyword"
+msgid "email"
+msgstr "correo"

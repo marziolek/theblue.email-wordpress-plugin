@@ -22,8 +22,6 @@
 	var Placeholder       = wp.components.Placeholder;
 	var Spinner           = wp.components.Spinner;
 
-	var D = 'theblue-email-forms';
-
 	// A signup form drawn the way theblue.email draws one: an outlined field
 	// and a pill button. The same glyph is the plugin's directory icon.
 	var ICON = {
@@ -44,7 +42,7 @@
 			set( { loading: true, data: value.data } );
 			apiFetch( { path: '/tbef/v1/forms' + ( refresh ? '?refresh=1' : '' ) } )
 				.then( function ( data ) { set( { loading: false, data: data } ); } )
-				.catch( function () { set( { loading: false, data: { connected: false, forms: [], error: __( 'Could not load your forms.', D ) } } ); } );
+				.catch( function () { set( { loading: false, data: { connected: false, forms: [], error: __( 'Could not load your forms.', 'theblue-email-forms' ) } } ); } );
 		}
 
 		useEffect( function () { load( false ); }, [] );
@@ -69,8 +67,8 @@
 				el( 'span', { className: 'tbef-block-preview__brand', role: 'img', 'aria-label': 'theblue.email' } ),
 				el( 'p', { className: 'tbef-block-preview__note' },
 					live
-						? __( 'Your theblue.email form appears here on the published page.', D )
-						: __( 'This form is a draft in theblue.email and is not shown on the page.', D )
+						? __( 'Your theblue.email form appears here on the published page.', 'theblue-email-forms' )
+						: __( 'This form is a draft in theblue.email and is not shown on the page.', 'theblue-email-forms' )
 				)
 			)
 		);
@@ -87,13 +85,13 @@
 		var data = forms.data;
 
 		if ( forms.loading && ! data ) {
-			return el( 'div', blockProps, el( Placeholder, { icon: ICON.src, label: __( 'theblue.email form', D ) }, el( Spinner ) ) );
+			return el( 'div', blockProps, el( Placeholder, { icon: ICON.src, label: __( 'theblue.email form', 'theblue-email-forms' ) }, el( Spinner ) ) );
 		}
 
 		if ( ! data || ! data.connected ) {
 			return el( 'div', blockProps,
-				el( Placeholder, { icon: ICON.src, label: __( 'theblue.email form', D ), instructions: __( 'Connect this site to your theblue.email account to choose a form.', D ) },
-					data && data.can_manage ? el( Button, { variant: 'primary', href: data.settings_url }, __( 'Connect', D ) ) : null
+				el( Placeholder, { icon: ICON.src, label: __( 'theblue.email form', 'theblue-email-forms' ), instructions: __( 'Connect this site to your theblue.email account to choose a form.', 'theblue-email-forms' ) },
+					data && data.can_manage ? el( Button, { variant: 'primary', href: data.settings_url }, __( 'Connect', 'theblue-email-forms' ) ) : null
 				)
 			);
 		}
@@ -102,20 +100,20 @@
 		var current = null;
 		list.forEach( function ( f ) { if ( f.public_key === key ) { current = f; } } );
 
-		var options = [ { label: __( 'Choose a form', D ), value: '' } ].concat( list.map( function ( f ) {
+		var options = [ { label: __( 'Choose a form', 'theblue-email-forms' ), value: '' } ].concat( list.map( function ( f ) {
 			/* translators: %s: form name. */
-			return { label: 'active' === f.status ? f.name : sprintf( __( '%s (draft)', D ), f.name ), value: f.public_key };
+			return { label: 'active' === f.status ? f.name : sprintf( __( '%s (draft)', 'theblue-email-forms' ), f.name ), value: f.public_key };
 		} ) );
 
 		function allow() {
 			setAllow( '' );
 			apiFetch( { path: '/tbef/v1/forms/' + key + '/allow', method: 'POST' } )
 				.then( function ( res ) { setAllow( res.message || '' ); forms.reload(); } )
-				.catch( function ( err ) { setAllow( ( err && err.message ) || __( 'Could not allow this site.', D ) ); } );
+				.catch( function ( err ) { setAllow( ( err && err.message ) || __( 'Could not allow this site.', 'theblue-email-forms' ) ); } );
 		}
 
 		var select = el( SelectControl, {
-			label: __( 'Form', D ),
+			label: __( 'Form', 'theblue-email-forms' ),
 			value: key,
 			options: options,
 			onChange: function ( value ) { props.setAttributes( { key: value } ); },
@@ -126,20 +124,20 @@
 		if ( current && ! current.allows_site ) {
 			warning = el( Notice, { status: 'warning', isDismissible: false },
 				/* translators: %s: this site's hostname. */
-				sprintf( __( 'This form is not allowed on %s yet, so visitors would see a short message instead of it.', D ), data.site_host ),
-				data.can_manage ? el( 'p', null, el( Button, { variant: 'secondary', onClick: allow }, __( 'Allow this site', D ) ) ) : null
+				sprintf( __( 'This form is not allowed on %s yet, so visitors would see a short message instead of it.', 'theblue-email-forms' ), data.site_host ),
+				data.can_manage ? el( 'p', null, el( Button, { variant: 'secondary', onClick: allow }, __( 'Allow this site', 'theblue-email-forms' ) ) ) : null
 			);
 		}
 
 		var inspector = el( InspectorControls, null,
-			el( PanelBody, { title: __( 'theblue.email form', D ), initialOpen: true },
+			el( PanelBody, { title: __( 'theblue.email form', 'theblue-email-forms' ), initialOpen: true },
 				select,
 				/* translators: %s: name of the theblue.email list. */
-				current ? el( 'p', null, sprintf( __( 'List: %s', D ), current.list || '-' ) ) : null,
+				current ? el( 'p', null, sprintf( __( 'List: %s', 'theblue-email-forms' ), current.list || '-' ) ) : null,
 				warning,
 				allowMsg ? el( 'p', null, allowMsg ) : null,
 				data.error ? el( Notice, { status: 'error', isDismissible: false }, data.error ) : null,
-				el( Button, { variant: 'link', onClick: forms.reload }, __( 'Refresh forms', D ) )
+				el( Button, { variant: 'link', onClick: forms.reload }, __( 'Refresh forms', 'theblue-email-forms' ) )
 			)
 		);
 
@@ -147,8 +145,8 @@
 			return el( 'div', blockProps, inspector,
 				el( Placeholder, {
 					icon: ICON.src,
-					label: __( 'theblue.email form', D ),
-					instructions: list.length ? __( 'Choose which form to show.', D ) : __( 'There are no forms in your theblue.email account yet. Create one under Forms in theblue.email.', D )
+					label: __( 'theblue.email form', 'theblue-email-forms' ),
+					instructions: list.length ? __( 'Choose which form to show.', 'theblue-email-forms' ) : __( 'There are no forms in your theblue.email account yet. Create one under Forms in theblue.email.', 'theblue-email-forms' )
 				}, list.length ? select : null )
 			);
 		}

@@ -1,5 +1,5 @@
-/* tbef-protect.js - proof of work for Gravity Forms and Contact Form 7 forms
- * that send newsletter signups to theblue.email.
+/* tbef-protect.js - proof of work for Gravity Forms, Contact Form 7 and
+ * WooCommerce checkout forms that send newsletter signups to theblue.email.
  *
  * theblue.email accepts a signup only with a solved puzzle: a number that makes
  * sha256("{salt}:{email}:{number}") start with `bits` zero bits, where the salt
@@ -208,6 +208,12 @@
         return promise;
     }
 
+    // For forms that are not plain HTML forms, such as the WooCommerce block
+    // checkout (tbef-woocommerce.js): work(target, email) resolves to
+    // { salt, nonce, email }, or null when no challenge could be had.
+    config.work = work;
+    window.tbefProtect = config;
+
     function fill(form, target, result) {
         var salt  = field(form, 'tbef_pow[' + target + '][salt]');
         var nonce = field(form, 'tbef_pow[' + target + '][nonce]');
@@ -217,13 +223,21 @@
         salt.setAttribute('data-email', result ? result.email : '');
     }
 
+    // A target with a consent checkbox (the WooCommerce newsletter box) is
+    // worked on only while it is ticked.
+    function consented(form, t) {
+        if (!t.c) { return true; }
+        var el = field(form, t.c);
+        return !!(el && el.checked);
+    }
+
     function prepare(form) {
         var targets = targetsOf(form);
         if (!targets) { return Promise.resolve(); }
 
         return Promise.all(targets.map(function (t) {
             var email = emailOf(form, t.e);
-            if (email.indexOf('@') < 1) {
+            if (email.indexOf('@') < 1 || !consented(form, t)) {
                 fill(form, t.t, null);
                 return null;
             }
@@ -237,7 +251,7 @@
 
         return targets.every(function (t) {
             var email = emailOf(form, t.e);
-            if (email.indexOf('@') < 1) { return true; }
+            if (email.indexOf('@') < 1 || !consented(form, t)) { return true; }
             var salt = field(form, 'tbef_pow[' + t.t + '][salt]');
             return !!(salt && salt.value && salt.getAttribute('data-email') === email);
         });

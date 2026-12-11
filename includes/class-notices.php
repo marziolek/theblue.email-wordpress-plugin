@@ -59,7 +59,7 @@ class Notices {
 		}
 
 		if ( $this->connection->is_revoked() ) {
-			$this->notice( 'error', __( 'theblue.email no longer accepts this site\'s key, so new signups from Gravity Forms and Contact Form 7 are not being sent.', 'theblue-email-forms' ), __( 'Fix the connection', 'theblue-email-forms' ) );
+			$this->notice( 'error', __( 'theblue.email no longer accepts this site\'s key, so new signups from Gravity Forms, Contact Form 7 and WooCommerce are not being sent.', 'theblue-email-forms' ), __( 'Fix the connection', 'theblue-email-forms' ) );
 			return;
 		}
 

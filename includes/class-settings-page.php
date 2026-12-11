@@ -442,7 +442,7 @@ class Settings_Page {
 	}
 
 	/**
-	 * Gravity Forms and Contact Form 7.
+	 * Gravity Forms, Contact Form 7 and WooCommerce.
 	 */
 	private function integrations_card(): void {
 		echo '<section class="tbef-section"><h2 class="tbef-section__title">' . esc_html__( 'Signups from other form plugins', 'theblue-email-forms' ) . '</h2>';
@@ -458,6 +458,11 @@ class Settings_Page {
 				'Contact Form 7',
 				defined( 'WPCF7_VERSION' ),
 				__( 'Edit a contact form and open the theblue.email tab. Add an [acceptance newsletter optional] field and name it as the consent field.', 'theblue-email-forms' ),
+			),
+			array(
+				'WooCommerce',
+				class_exists( 'WooCommerce' ),
+				__( 'Open WooCommerce, Settings, Integration, theblue.email to add a newsletter checkbox to the checkout and the cart, with your own text and position.', 'theblue-email-forms' ),
 			),
 		);
 
@@ -492,7 +497,11 @@ class Settings_Page {
 		echo '</tr></thead><tbody>';
 
 		foreach ( $entries as $e ) {
-			$source = 'gravityforms' === ( $e['source'] ?? '' ) ? 'Gravity Forms' : 'Contact Form 7';
+			$sources = array(
+				'gravityforms' => 'Gravity Forms',
+				'woocommerce'  => 'WooCommerce',
+			);
+			$source  = $sources[ (string) ( $e['source'] ?? '' ) ] ?? 'Contact Form 7';
 			echo '<tr><td>' . esc_html( wp_date( (string) get_option( 'date_format' ) . ' ' . (string) get_option( 'time_format' ), (int) $e['time'] ) ) . '</td>';
 			echo '<td>' . esc_html( $source . ': ' . (string) ( $e['label'] ?? '' ) ) . '</td>';
 			echo '<td>' . esc_html( (string) ( $e['email'] ?? '' ) ) . '</td>';
@@ -545,6 +554,7 @@ class Settings_Page {
 			'tbef_unreachable'       => __( 'Failed: theblue.email could not be reached', 'theblue-email-forms' ),
 			'tbef_not_connected'     => __( 'Failed: this site is not connected', 'theblue-email-forms' ),
 			'tbef_no_target'         => __( 'Failed: no theblue.email form is chosen', 'theblue-email-forms' ),
+			'tbef_error'             => __( 'Failed: an error on this site; the order went through', 'theblue-email-forms' ),
 		);
 
 		/* translators: %s: reason code. */

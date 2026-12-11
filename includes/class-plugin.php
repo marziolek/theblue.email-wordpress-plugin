@@ -11,6 +11,7 @@ namespace TheBlueEmail\Forms;
 
 use TheBlueEmail\Forms\Integrations\Contact_Form_7;
 use TheBlueEmail\Forms\Integrations\Gravity_Forms;
+use TheBlueEmail\Forms\Integrations\WooCommerce;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -120,6 +121,10 @@ final class Plugin {
 
 		if ( defined( 'WPCF7_VERSION' ) ) {
 			Contact_Form_7::boot();
+		}
+
+		if ( class_exists( 'WooCommerce' ) ) {
+			WooCommerce::boot();
 		}
 	}
 

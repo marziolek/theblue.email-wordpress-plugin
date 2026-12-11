@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       theblue.email Forms
  * Plugin URI:        https://theblue.email/en/integrations/wordpress/
- * Description:       Place your theblue.email signup forms on your site with a block or a shortcode, and collect newsletter signups from Gravity Forms and Contact Form 7.
- * Version:           1.1.3
+ * Description:       Place your theblue.email signup forms on your site with a block or a shortcode, and collect newsletter signups from Gravity Forms, Contact Form 7 and the WooCommerce checkout.
+ * Version:           1.1.4
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            theblue.email
@@ -20,7 +20,7 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TBEF_VERSION', '1.1.3' );
+define( 'TBEF_VERSION', '1.1.4' );
 define( 'TBEF_FILE', __FILE__ );
 define( 'TBEF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TBEF_URL', plugin_dir_url( __FILE__ ) );

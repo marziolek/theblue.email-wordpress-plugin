@@ -1,6 +1,6 @@
 <?php
 /**
- * Sends a signup from Gravity Forms or Contact Form 7 to theblue.email.
+ * Sends a signup from Gravity Forms, Contact Form 7 or the WooCommerce checkout to theblue.email.
  *
  * @package TheBlueEmail\Forms
  */
@@ -41,7 +41,7 @@ class Relay {
 	/**
 	 * Relay one signup.
 	 *
-	 * @param string               $source   gravityforms or contactform7.
+	 * @param string               $source   gravityforms, contactform7 or woocommerce.
 	 * @param string               $label    Which form on this site.
 	 * @param string               $form_key The theblue.email form's public key.
 	 * @param array<string, mixed> $input    email, first_name, consent (bool), hp, pow_salt, pow_nonce, page_url,
@@ -139,7 +139,7 @@ class Relay {
 		 * Fires after a signup was relayed, or refused, from an integration.
 		 *
 		 * @param Relay_Result $result The outcome.
-		 * @param string       $source gravityforms or contactform7.
+		 * @param string       $source gravityforms, contactform7 or woocommerce.
 		 */
 		do_action( 'tbef_relayed', $result, $source );
 

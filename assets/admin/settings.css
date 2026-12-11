@@ -528,6 +528,31 @@
 }
 
 /* ------------------------------------------------------------------
+ * WooCommerce checkout
+ * ------------------------------------------------------------------ */
+
+.tbef-settings .tbef-wc select,
+.tbef-settings .tbef-wc input[type="text"] {
+	width: 100%;
+	max-width: 28em;
+}
+
+.tbef-settings .tbef-wc td:first-child {
+	width: 1%;
+	white-space: nowrap;
+	color: var(--tbef-slate);
+}
+
+.tbef-settings .tbef-field {
+	margin: 20px 0 0;
+	font-size: 14px;
+}
+
+.tbef-settings .tbef-field label {
+	margin-right: 8px;
+}
+
+/* ------------------------------------------------------------------
  * Display
  * ------------------------------------------------------------------ */
 

@@ -1,5 +1,5 @@
-/* tbef-protect.js - proof of work for Gravity Forms and Contact Form 7 forms
- * that send newsletter signups to theblue.email.
+/* tbef-protect.js - proof of work for Gravity Forms, Contact Form 7 and
+ * WooCommerce checkout forms that send newsletter signups to theblue.email.
  *
  * theblue.email accepts a signup only with a solved puzzle: a number that makes
  * sha256("{salt}:{email}:{number}") start with `bits` zero bits, where the salt
@@ -185,7 +185,9 @@
     var cache = {};
 
     function challenge(target) {
-        var url = restUrl + 'challenge?target=' + encodeURIComponent(target);
+        // With plain permalinks the REST URL is ?rest_route=/tbef/v1/ and
+        // already has a query string.
+        var url = restUrl + 'challenge' + (restUrl.indexOf('?') >= 0 ? '&' : '?') + 'target=' + encodeURIComponent(target);
         return fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
             .then(function (res) { return res.ok ? res.json() : null; })
             .then(function (json) { return json && json.pow && json.pow.salt ? json.pow : null; })
@@ -207,6 +209,11 @@
         cache[id] = { at: Date.now(), promise: promise };
         return promise;
     }
+
+    // For forms this script cannot see, such as the WooCommerce Checkout
+    // block (tbef-wc-blocks.js): resolves to { salt, nonce, email } or null.
+    config.work = work;
+    window.tbefProtect = config;
 
     function fill(form, target, result) {
         var salt  = field(form, 'tbef_pow[' + target + '][salt]');

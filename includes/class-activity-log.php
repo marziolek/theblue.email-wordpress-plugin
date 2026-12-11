@@ -24,7 +24,7 @@ class Activity_Log {
 	/**
 	 * Add one entry.
 	 *
-	 * @param string $source  gravityforms or contactform7.
+	 * @param string $source  gravityforms, contactform7 or woocommerce.
 	 * @param string $label   Which form on this site, e.g. its title.
 	 * @param string $email   The address, masked before it is stored.
 	 * @param string $outcome subscribed, refused or skipped.

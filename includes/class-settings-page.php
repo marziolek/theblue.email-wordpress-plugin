@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace TheBlueEmail\Forms;
 
+use TheBlueEmail\Forms\Integrations\WooCommerce;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -26,7 +28,7 @@ class Settings_Page {
 	 */
 	public const SCREEN = 'toplevel_page_' . self::SLUG;
 
-	private const ACTIONS = array( 'connect', 'disconnect', 'refresh', 'allow', 'clear_log', 'display' );
+	private const ACTIONS = array( 'connect', 'disconnect', 'refresh', 'allow', 'clear_log', 'display', 'woocommerce' );
 
 	/**
 	 * Constructor.
@@ -212,6 +214,20 @@ class Settings_Page {
 	}
 
 	/**
+	 * Save the WooCommerce checkout checkboxes.
+	 */
+	public function handle_woocommerce(): void {
+		$this->guard( 'woocommerce' );
+		WooCommerce::save_from_post();
+		$this->back(
+			'success',
+			class_exists( 'WooCommerce' )
+				? __( 'Checkout checkboxes saved.', 'theblue-email-forms' )
+				: __( 'Checkout checkboxes saved. They show once WooCommerce is active.', 'theblue-email-forms' )
+		);
+	}
+
+	/**
 	 * Capability and nonce for an action.
 	 *
 	 * @param string $action The action.
@@ -270,6 +286,7 @@ class Settings_Page {
 			echo '<div class="tbef-paper">';
 			$this->forms_card();
 			$this->integrations_card();
+			$this->woocommerce_card();
 			$this->activity_card();
 			$this->display_card();
 			echo '</div>';
@@ -442,7 +459,7 @@ class Settings_Page {
 	}
 
 	/**
-	 * Gravity Forms and Contact Form 7.
+	 * Gravity Forms, Contact Form 7 and WooCommerce.
 	 */
 	private function integrations_card(): void {
 		echo '<section class="tbef-section"><h2 class="tbef-section__title">' . esc_html__( 'Signups from other form plugins', 'theblue-email-forms' ) . '</h2>';
@@ -459,6 +476,11 @@ class Settings_Page {
 				defined( 'WPCF7_VERSION' ),
 				__( 'Edit a contact form and open the theblue.email tab. Add an [acceptance newsletter optional] field and name it as the consent field.', 'theblue-email-forms' ),
 			),
+			array(
+				'WooCommerce',
+				class_exists( 'WooCommerce' ),
+				__( 'Add newsletter checkboxes to the checkout under "WooCommerce checkout" below.', 'theblue-email-forms' ),
+			),
 		);
 
 		foreach ( $rows as $row ) {
@@ -470,6 +492,79 @@ class Settings_Page {
 		}
 
 		echo '</ul></section>';
+	}
+
+	/**
+	 * The newsletter checkboxes on the WooCommerce checkout.
+	 */
+	private function woocommerce_card(): void {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return;
+		}
+
+		$settings = WooCommerce::settings();
+		$forms    = $this->forms->all();
+
+		echo '<section class="tbef-section" id="tbef-woocommerce"><h2 class="tbef-section__title">' . esc_html__( 'WooCommerce checkout', 'theblue-email-forms' ) . '</h2>';
+		echo '<p class="tbef-section__lead">' . esc_html__( 'Add up to five newsletter checkboxes to the checkout, each with its own text and its own theblue.email form. When a customer ticks one and places the order, their billing email and first name are sent to that form, and they join its list once they confirm. Boxes are never ticked in advance. The outcome is added to the order as a note.', 'theblue-email-forms' ) . '</p>';
+
+		if ( array() === $forms ) {
+			echo '<p class="tbef-empty">' . esc_html__( 'No forms yet. Create one under Forms in theblue.email, then refresh.', 'theblue-email-forms' ) . '</p></section>';
+			return;
+		}
+
+		$this->form_open( 'woocommerce' );
+		echo '<div class="tbef-scroll"><table class="tbef-table tbef-wc"><thead><tr>';
+		echo '<th>' . esc_html__( 'Checkbox', 'theblue-email-forms' ) . '</th>';
+		echo '<th>' . esc_html__( 'theblue.email form', 'theblue-email-forms' ) . '</th>';
+		echo '<th>' . esc_html__( 'Text next to the checkbox', 'theblue-email-forms' ) . '</th>';
+		echo '</tr></thead><tbody>';
+
+		// The saved checkboxes and one empty row to add another, up to the limit.
+		$rows = $settings['checkboxes'];
+		if ( count( $rows ) < WooCommerce::MAX ) {
+			$rows[] = array(
+				'form'  => '',
+				'label' => '',
+			);
+		}
+
+		foreach ( $rows as $i => $row ) {
+			$id = 'tbef-wc-' . $i;
+			echo '<tr><td>' . esc_html( (string) ( $i + 1 ) ) . '</td>';
+			echo '<td><label for="' . esc_attr( $id . '-form' ) . '" class="screen-reader-text">' . esc_html__( 'theblue.email form', 'theblue-email-forms' ) . '</label>';
+			echo '<select id="' . esc_attr( $id . '-form' ) . '" name="tbef_wc[checkboxes][' . esc_attr( (string) $i ) . '][form]">';
+			echo '<option value="">' . esc_html( '' === $row['form'] ? __( 'Add a checkbox: choose a form', 'theblue-email-forms' ) : __( 'None (remove this checkbox)', 'theblue-email-forms' ) ) . '</option>';
+			foreach ( $forms as $form ) {
+				$label = (string) $form['name'];
+				if ( 'active' !== $form['status'] ) {
+					/* translators: %s: form name. */
+					$label = sprintf( __( '%s (draft)', 'theblue-email-forms' ), $label );
+				}
+				echo '<option value="' . esc_attr( (string) $form['public_key'] ) . '" ' . selected( $row['form'], $form['public_key'], false ) . '>' . esc_html( $label ) . '</option>';
+			}
+			echo '</select></td>';
+			echo '<td><label for="' . esc_attr( $id . '-label' ) . '" class="screen-reader-text">' . esc_html__( 'Text next to the checkbox', 'theblue-email-forms' ) . '</label>';
+			echo '<input type="text" class="regular-text" id="' . esc_attr( $id . '-label' ) . '" name="tbef_wc[checkboxes][' . esc_attr( (string) $i ) . '][label]" value="' . esc_attr( $row['label'] ) . '" placeholder="' . esc_attr( WooCommerce::default_label() ) . '" maxlength="250"></td></tr>';
+		}
+
+		echo '</tbody></table></div>';
+
+		echo '<p class="tbef-field"><label for="tbef-wc-position">' . esc_html__( 'Where the checkboxes go', 'theblue-email-forms' ) . '</label> <select id="tbef-wc-position" name="tbef_wc[position]">';
+		foreach ( WooCommerce::positions() as $value => $label ) {
+			echo '<option value="' . esc_attr( $value ) . '" ' . selected( $settings['position'], $value, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select></p>';
+
+		echo '<p class="description">' . esc_html__( 'Leave the text empty to use "Send me the newsletter". On the Checkout block, a checkbox below the email address is remembered for customers with an account, so it may already be ticked on their next order; below the order notes it is asked afresh every time.', 'theblue-email-forms' ) . '</p>';
+
+		if ( ! WooCommerce::supports_block_checkout() ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'This version of WooCommerce can add the checkboxes only to the classic checkout. Update to WooCommerce 8.9 or later to show them on the Checkout block too.', 'theblue-email-forms' ) . '</p></div>';
+		}
+
+		echo '<div class="tbef-section__foot">';
+		submit_button( __( 'Save checkboxes', 'theblue-email-forms' ), 'secondary small', 'submit', false );
+		echo '</div></form></section>';
 	}
 
 	/**
@@ -492,7 +587,11 @@ class Settings_Page {
 		echo '</tr></thead><tbody>';
 
 		foreach ( $entries as $e ) {
-			$source = 'gravityforms' === ( $e['source'] ?? '' ) ? 'Gravity Forms' : 'Contact Form 7';
+			$source = match ( (string) ( $e['source'] ?? '' ) ) {
+				'gravityforms' => 'Gravity Forms',
+				'woocommerce'  => 'WooCommerce',
+				default        => 'Contact Form 7',
+			};
 			echo '<tr><td>' . esc_html( wp_date( (string) get_option( 'date_format' ) . ' ' . (string) get_option( 'time_format' ), (int) $e['time'] ) ) . '</td>';
 			echo '<td>' . esc_html( $source . ': ' . (string) ( $e['label'] ?? '' ) ) . '</td>';
 			echo '<td>' . esc_html( (string) ( $e['email'] ?? '' ) ) . '</td>';

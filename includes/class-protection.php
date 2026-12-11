@@ -1,6 +1,6 @@
 <?php
 /**
- * The honeypot and proof-of-work fields on Gravity Forms and Contact Form 7 forms.
+ * The honeypot and proof-of-work fields on Gravity Forms, Contact Form 7 and WooCommerce checkout forms.
  *
  * @package TheBlueEmail\Forms
  */

@@ -80,12 +80,26 @@ final class WooCommerce {
 	);
 
 	/**
-	 * Wire everything. Called on plugins_loaded when WooCommerce is active.
+	 * Called on plugins_loaded when WooCommerce is active. Reads no settings
+	 * and translates nothing: the defaults carry translated texts, and
+	 * translations may not load before init. The rest is wired on init.
 	 */
 	public static function boot(): void {
 		add_filter( 'woocommerce_integrations', array( self::class, 'add_integration' ) );
 		Targets::register( 'wc', array( self::class, 'form_key_for_target' ) );
 
+		if ( did_action( 'init' ) ) {
+			self::wire();
+		} else {
+			add_action( 'init', array( self::class, 'wire' ), 0 );
+		}
+	}
+
+	/**
+	 * Wire the checkout and the cart. Runs on init, priority 0, after
+	 * WooCommerce's own init, which fires woocommerce_init.
+	 */
+	public static function wire(): void {
 		$settings = self::settings();
 		if ( ! $settings['enabled'] ) {
 			return;
@@ -101,7 +115,11 @@ final class WooCommerce {
 		add_action( 'woocommerce_checkout_order_processed', array( self::class, 'relay_classic' ), 10, 3 );
 
 		// Block checkout.
-		add_action( 'woocommerce_init', array( self::class, 'register_block_field' ) );
+		if ( did_action( 'woocommerce_init' ) ) {
+			self::register_block_field();
+		} else {
+			add_action( 'woocommerce_init', array( self::class, 'register_block_field' ) );
+		}
 		if ( did_action( 'woocommerce_blocks_loaded' ) ) {
 			self::register_store_api();
 		} else {

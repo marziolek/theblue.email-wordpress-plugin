@@ -55,9 +55,9 @@ A buyer who ticks the box is sent to the theblue.email form when the order is pl
 
 == External services ==
 
-This plugin connects to **theblue.email**, the email marketing service it is made for, operated by the owner of theblue.email. It sends nothing until you connect your account.
+This plugin connects to **theblue.email**, the email marketing service it is made for, operated by the owner of theblue.email. It sends nothing until you connect your account. Every request your site makes to theblue.email also carries your site's address and the plugin's version.
 
-* **When you connect, and when forms are listed or refreshed** in the admin, your site sends the Website key to `https://theblue.email/api/tbe/v1/site/` and receives your account name, plan and forms.
+* **When you connect, and when forms are listed or refreshed** in the admin, your site sends the Website key to `https://theblue.email/api/tbe/v1/site/` and receives your account name, email, plan and forms.
 * **When you click "Allow this site"**, your site sends its own hostname to theblue.email.
 * **On pages with a theblue.email form (block or shortcode)**, the visitor's browser loads the form script `https://theblue.email/embed/tbe-embed.js` and the form from theblue.email. When the visitor signs up, the browser sends the address and first name they typed straight to theblue.email.
 * **On Gravity Forms and Contact Form 7 forms that send signups**, the visitor's browser asks your site for a proof-of-work puzzle (your site fetches it from theblue.email). After the form is submitted, and only if the integration is switched on and its consent condition is met, your site sends the address, first name, the visitor's IP address, the page URL and, behind Cloudflare, the visitor's country to theblue.email.
